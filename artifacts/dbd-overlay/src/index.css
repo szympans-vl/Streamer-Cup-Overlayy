@@ -93,7 +93,7 @@ body.overlay-mode #root {
   top: 0;
   left: 0;
   right: 0;
-  height: 140px;
+  height: 170px;
   background: linear-gradient(180deg, rgba(0,0,0,.92) 0%, rgba(10,10,10,.85) 70%, rgba(10,10,10,0) 100%);
   display: flex;
   align-items: flex-start;
@@ -151,7 +151,7 @@ body.overlay-mode #root {
   background: linear-gradient(180deg, rgba(20,20,20,.92), rgba(10,10,10,.92));
   border: 1px solid rgba(200,16,46,.4);
   border-radius: 10px;
-  min-width: 220px;
+  min-width: 290px;
   box-shadow: 0 4px 16px rgba(0,0,0,.5);
 }
 
@@ -168,6 +168,7 @@ body.overlay-mode #root {
   flex-direction: column;
   flex: 1;
   min-width: 0;
+  gap: 6px;
 }
 
 .team-name {
@@ -181,20 +182,35 @@ body.overlay-mode #root {
   text-overflow: ellipsis;
 }
 
-.team-points {
-  font-family: var(--font-display);
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--team-color, #c8102e);
-  line-height: 1;
+.team-scores {
+  display: flex;
+  gap: 10px;
 }
 
-.team-points-label {
-  font-size: 10px;
-  letter-spacing: .3em;
-  color: #888;
-  text-transform: uppercase;
-  margin-top: 2px;
+.score-pill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px 2px 4px;
+  background: rgba(0,0,0,.5);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 6px;
+}
+
+.score-icon {
+  width: 22px;
+  height: 22px;
+  filter: drop-shadow(0 0 4px rgba(255,255,255,.25));
+}
+
+.score-value {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  min-width: 14px;
+  text-align: center;
+  line-height: 1;
 }
 
 /* Editor preview wraps the 1920x1080 stage and scales it to fit */

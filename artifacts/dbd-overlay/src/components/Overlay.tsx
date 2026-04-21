@@ -1,4 +1,6 @@
 import type { OverlayState, Team } from "../types";
+import { SCORE_TYPES } from "../types";
+import { ICONS } from "../icons";
 
 function TeamCard({ team }: { team: Team }) {
   return (
@@ -6,9 +8,15 @@ function TeamCard({ team }: { team: Team }) {
       <div className="team-color" />
       <div className="team-info">
         <div className="team-name">{team.name}</div>
-        <div className="team-points-label">Points</div>
+        <div className="team-scores">
+          {SCORE_TYPES.map((s) => (
+            <div className="score-pill" key={s.key} title={s.label}>
+              <img src={ICONS[s.key]} alt={s.label} className="score-icon" />
+              <span className="score-value">{team.scores[s.key]}</span>
+            </div>
+          ))}
+        </div>
       </div>
-      <div className="team-points">{team.points}</div>
     </div>
   );
 }
@@ -27,7 +35,7 @@ export default function Overlay({ state }: { state: OverlayState }) {
               <TeamCard key={t.id} team={t} />
             ))}
           </div>
-          <div style={{ width: 520 }} />
+          <div style={{ width: 540 }} />
           <div className="team-strip-right">
             {right.map((t) => (
               <TeamCard key={t.id} team={t} />

@@ -1,9 +1,10 @@
 import { useEffect } from "react";
-import { useOverlayState } from "../store";
+import { useOverlayStore, getOrCreateToken } from "../store";
 import Overlay from "../components/Overlay";
 
 export default function OverlayPage() {
-  const [state] = useOverlayState();
+  const token = getOrCreateToken();
+  const { state } = useOverlayStore(token, { pollMs: 1000, readOnly: true });
 
   useEffect(() => {
     document.body.classList.add("overlay-mode");
