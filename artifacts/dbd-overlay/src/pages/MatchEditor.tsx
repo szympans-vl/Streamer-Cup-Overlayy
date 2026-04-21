@@ -5,15 +5,6 @@ import SearchablePicker, { type PickerOption } from "../components/SearchablePic
 import MatchOverlay from "../components/MatchOverlay";
 import type { MatchState } from "../types";
 
-const PROGRESS_PRESETS = [0, 25, 50, 75, 100];
-const TEXT_PRESETS = [
-  "Loading match…",
-  "Get ready…",
-  "Match starting soon",
-  "Survivors loading in",
-  "Killer loading in",
-  "Match in progress",
-];
 
 function buildMatchOverlayUrl(token: string) {
   const base = buildOverlayUrl(token).replace(/\/overlay(\?|$)/, "/match$1");
@@ -223,44 +214,35 @@ export default function MatchEditor({ token }: { token: string }) {
         </div>
 
         <div className="card">
-          <div style={{ fontWeight: 600, marginBottom: 12 }}>Loading Bar</div>
-
-          <div style={{ marginBottom: 14 }}>
-            <label style={{ fontSize: 12, color: "var(--muted)", display: "block", marginBottom: 4 }}>
-              Text in the bar
-            </label>
-            <input
-              className="input"
-              value={m.loadingText}
-              onChange={(e) => updateMatch({ loadingText: e.target.value })}
-              placeholder="Loading match…"
-            />
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 }}>
-              {TEXT_PRESETS.map((t) => (
-                <button key={t} className="btn btn-sm" onClick={() => updateMatch({ loadingText: t })}>{t}</button>
-              ))}
-            </div>
+          <div style={{ fontWeight: 600, marginBottom: 4 }}>Loading Bar</div>
+          <div style={{ color: "var(--muted)", fontSize: 12, marginBottom: 12 }}>
+            The bar fills automatically on a loop. The three texts below rotate every 5–10 seconds.
           </div>
 
-          <div>
-            <label style={{ fontSize: 12, color: "var(--muted)", display: "block", marginBottom: 4 }}>
-              Progress: <strong>{m.loadingProgress}%</strong>
-            </label>
-            <input
-              type="range"
-              min={0}
-              max={100}
-              step={1}
-              value={m.loadingProgress}
-              onChange={(e) => updateMatch({ loadingProgress: Number(e.target.value) })}
-              style={{ width: "100%" }}
-            />
-            <div style={{ display: "flex", gap: 6, marginTop: 8, flexWrap: "wrap" }}>
-              {PROGRESS_PRESETS.map((p) => (
-                <button key={p} className="btn btn-sm" onClick={() => updateMatch({ loadingProgress: p })}>{p}%</button>
-              ))}
-            </div>
-          </div>
+          {[0, 1, 2].map((i) => {
+            const current = Array.isArray(m.loadingTexts) ? m.loadingTexts : [];
+            return (
+              <div key={i} style={{ marginBottom: 10 }}>
+                <label style={{ fontSize: 12, color: "var(--muted)", display: "block", marginBottom: 4 }}>
+                  Text {i + 1}
+                </label>
+                <input
+                  className="input"
+                  value={current[i] ?? ""}
+                  onChange={(e) => {
+                    const next: [string, string, string] = [
+                      current[0] ?? "",
+                      current[1] ?? "",
+                      current[2] ?? "",
+                    ];
+                    next[i] = e.target.value;
+                    updateMatch({ loadingTexts: next });
+                  }}
+                  placeholder={i === 0 ? "Loading match…" : i === 1 ? "Get ready…" : "Match starting soon"}
+                />
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>

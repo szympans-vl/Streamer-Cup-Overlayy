@@ -19,8 +19,7 @@ type MatchState = {
   visible: boolean;
   killerId: string | null;
   mapId: string | null;
-  loadingText: string;
-  loadingProgress: number;
+  loadingTexts: [string, string, string];
   killerImages: Record<string, string>;
   mapImages: Record<string, string>;
 };
@@ -37,8 +36,7 @@ const DEFAULT_MATCH: MatchState = {
   visible: false,
   killerId: null,
   mapId: null,
-  loadingText: "Loading match…",
-  loadingProgress: 0,
+  loadingTexts: ["Loading match…", "Get ready…", "Match starting soon"],
   killerImages: {},
   mapImages: {},
 };
@@ -80,12 +78,22 @@ function sanitizeMatch(input: unknown): MatchState {
     }
     return out;
   };
+  const rawTexts = Array.isArray(m.loadingTexts) ? m.loadingTexts : [];
+  const fallback = DEFAULT_MATCH.loadingTexts;
+  // Backwards compat: old shape used `loadingText` (single string)
+  if (rawTexts.length === 0 && typeof m.loadingText === "string") {
+    rawTexts.push(m.loadingText);
+  }
+  const loadingTexts: [string, string, string] = [
+    String(rawTexts[0] ?? fallback[0]).slice(0, 200),
+    String(rawTexts[1] ?? fallback[1]).slice(0, 200),
+    String(rawTexts[2] ?? fallback[2]).slice(0, 200),
+  ];
   return {
     visible: Boolean(m.visible ?? false),
     killerId: m.killerId == null ? null : String(m.killerId),
     mapId: m.mapId == null ? null : String(m.mapId),
-    loadingText: String(m.loadingText ?? DEFAULT_MATCH.loadingText).slice(0, 200),
-    loadingProgress: Math.max(0, Math.min(100, Math.floor(Number(m.loadingProgress ?? 0)))),
+    loadingTexts,
     killerImages: cleanRecord(ki),
     mapImages: cleanRecord(mi),
   };

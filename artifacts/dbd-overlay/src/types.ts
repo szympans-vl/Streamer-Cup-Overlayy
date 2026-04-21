@@ -23,8 +23,7 @@ export type MatchState = {
   visible: boolean;
   killerId: string | null;
   mapId: string | null;
-  loadingText: string;
-  loadingProgress: number; // 0..100
+  loadingTexts: [string, string, string];
   killerImages: Record<string, string>;
   mapImages: Record<string, string>;
 };
@@ -41,8 +40,7 @@ export const DEFAULT_MATCH: MatchState = {
   visible: false,
   killerId: null,
   mapId: null,
-  loadingText: "Loading match…",
-  loadingProgress: 0,
+  loadingTexts: ["Loading match…", "Get ready…", "Match starting soon"],
   killerImages: {},
   mapImages: {},
 };
