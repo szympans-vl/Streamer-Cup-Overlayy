@@ -1,6 +1,7 @@
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import EditorPage from "./pages/EditorPage";
 import OverlayPage from "./pages/OverlayPage";
+import MatchOverlayPage from "./pages/MatchOverlayPage";
 
 function NotFound() {
   return (
@@ -17,6 +18,7 @@ function App() {
       <Switch>
         <Route path="/" component={EditorPage} />
         <Route path="/overlay" component={OverlayPage} />
+        <Route path="/match" component={MatchOverlayPage} />
         <Route component={NotFound} />
       </Switch>
     </WouterRouter>

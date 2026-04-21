@@ -19,11 +19,32 @@ export type Team = {
   scores: SubScores;
 };
 
+export type MatchState = {
+  visible: boolean;
+  killerId: string | null;
+  mapId: string | null;
+  loadingText: string;
+  loadingProgress: number; // 0..100
+  killerImages: Record<string, string>;
+  mapImages: Record<string, string>;
+};
+
 export type OverlayState = {
   title: string;
   subtitle: string;
   teams: Team[];
+  match: MatchState;
   updatedAt?: number;
+};
+
+export const DEFAULT_MATCH: MatchState = {
+  visible: false,
+  killerId: null,
+  mapId: null,
+  loadingText: "Loading match…",
+  loadingProgress: 0,
+  killerImages: {},
+  mapImages: {},
 };
 
 export const DEFAULT_STATE: OverlayState = {
@@ -35,4 +56,5 @@ export const DEFAULT_STATE: OverlayState = {
     { id: "t3", name: "Team Charlie", color: "#10b981", scores: { hooks: 0, generators: 0, exitGates: 0 } },
     { id: "t4", name: "Team Delta", color: "#f59e0b", scores: { hooks: 0, generators: 0, exitGates: 0 } },
   ],
+  match: DEFAULT_MATCH,
 };

@@ -9,6 +9,9 @@ import {
 import Overlay from "../components/Overlay";
 import { DEFAULT_STATE, SCORE_TYPES, type ScoreType, type Team } from "../types";
 import { ICONS } from "../icons";
+import MatchEditor from "./MatchEditor";
+
+type Tab = "scoreboard" | "match";
 
 const PALETTE = [
   "#c8102e", "#3b82f6", "#10b981", "#f59e0b",
@@ -53,6 +56,7 @@ export default function EditorPage() {
 
   const token = getOrCreateToken();
   const { state, setState, loaded } = useOverlayStore(token, { pollMs: 1500 });
+  const [tab, setTab] = useState<Tab>("scoreboard");
 
   const [editorUrl, setEditorUrl] = useState("");
   const [overlayUrl, setOverlayUrl] = useState("");
@@ -163,11 +167,47 @@ export default function EditorPage() {
           </div>
         </div>
         <div style={{ display: "flex", gap: 8 }}>
-          <button className="btn" onClick={resetScores}>Reset Scores</button>
-          <button className="btn" onClick={resetAll}>Reset All</button>
+          {tab === "scoreboard" && (
+            <>
+              <button className="btn" onClick={resetScores}>Reset Scores</button>
+              <button className="btn" onClick={resetAll}>Reset All</button>
+            </>
+          )}
         </div>
       </header>
 
+      <div style={{ display: "flex", gap: 8, marginBottom: 20, borderBottom: "1px solid var(--border)" }}>
+        <button
+          className="btn btn-ghost"
+          onClick={() => setTab("scoreboard")}
+          style={{
+            borderRadius: 0,
+            border: "none",
+            borderBottom: tab === "scoreboard" ? "2px solid var(--accent)" : "2px solid transparent",
+            color: tab === "scoreboard" ? "var(--text)" : "var(--muted)",
+            paddingBottom: 10,
+          }}
+        >
+          Scoreboard
+        </button>
+        <button
+          className="btn btn-ghost"
+          onClick={() => setTab("match")}
+          style={{
+            borderRadius: 0,
+            border: "none",
+            borderBottom: tab === "match" ? "2px solid var(--accent)" : "2px solid transparent",
+            color: tab === "match" ? "var(--text)" : "var(--muted)",
+            paddingBottom: 10,
+          }}
+        >
+          Match Loading
+        </button>
+      </div>
+
+      {tab === "match" ? (
+        <MatchEditor token={token} />
+      ) : (
       <div style={{ display: "grid", gridTemplateColumns: "1.1fr .9fr", gap: 24 }}>
         {/* Left column */}
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
@@ -315,6 +355,7 @@ export default function EditorPage() {
           </div>
         </div>
       </div>
+      )}
     </div>
   );
 }

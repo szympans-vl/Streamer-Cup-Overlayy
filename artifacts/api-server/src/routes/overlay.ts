@@ -15,11 +15,32 @@ type Team = {
   scores: SubScores;
 };
 
+type MatchState = {
+  visible: boolean;
+  killerId: string | null;
+  mapId: string | null;
+  loadingText: string;
+  loadingProgress: number;
+  killerImages: Record<string, string>;
+  mapImages: Record<string, string>;
+};
+
 type OverlayState = {
   title: string;
   subtitle: string;
   teams: Team[];
+  match: MatchState;
   updatedAt: number;
+};
+
+const DEFAULT_MATCH: MatchState = {
+  visible: false,
+  killerId: null,
+  mapId: null,
+  loadingText: "Loading match…",
+  loadingProgress: 0,
+  killerImages: {},
+  mapImages: {},
 };
 
 const DEFAULT_STATE: OverlayState = {
@@ -31,6 +52,7 @@ const DEFAULT_STATE: OverlayState = {
     { id: "t3", name: "Team Charlie", color: "#10b981", scores: { hooks: 0, generators: 0, exitGates: 0 } },
     { id: "t4", name: "Team Delta", color: "#f59e0b", scores: { hooks: 0, generators: 0, exitGates: 0 } },
   ],
+  match: DEFAULT_MATCH,
   updatedAt: 0,
 };
 
@@ -45,12 +67,35 @@ function fileFor(token: string) {
   return path.join(DATA_DIR, `${token}.json`);
 }
 
+function sanitizeMatch(input: unknown): MatchState {
+  if (!input || typeof input !== "object") return { ...DEFAULT_MATCH };
+  const m = input as Record<string, unknown>;
+  const ki = (m.killerImages && typeof m.killerImages === "object") ? m.killerImages as Record<string, unknown> : {};
+  const mi = (m.mapImages && typeof m.mapImages === "object") ? m.mapImages as Record<string, unknown> : {};
+  const cleanRecord = (r: Record<string, unknown>): Record<string, string> => {
+    const out: Record<string, string> = {};
+    for (const k of Object.keys(r)) {
+      const v = r[k];
+      if (typeof v === "string" && v.length < 4096) out[k] = v;
+    }
+    return out;
+  };
+  return {
+    visible: Boolean(m.visible ?? false),
+    killerId: m.killerId == null ? null : String(m.killerId),
+    mapId: m.mapId == null ? null : String(m.mapId),
+    loadingText: String(m.loadingText ?? DEFAULT_MATCH.loadingText).slice(0, 200),
+    loadingProgress: Math.max(0, Math.min(100, Math.floor(Number(m.loadingProgress ?? 0)))),
+    killerImages: cleanRecord(ki),
+    mapImages: cleanRecord(mi),
+  };
+}
+
 function loadState(token: string): OverlayState {
   try {
     const buf = fs.readFileSync(fileFor(token), "utf8");
     const parsed = JSON.parse(buf);
     if (parsed && Array.isArray(parsed.teams)) {
-      // Backfill scores if missing
       parsed.teams = parsed.teams.map((t: Partial<Team>) => ({
         id: String(t.id ?? Math.random().toString(36).slice(2, 9)),
         name: String(t.name ?? "Team"),
@@ -61,10 +106,11 @@ function loadState(token: string): OverlayState {
           exitGates: Number(t.scores?.exitGates ?? 0),
         },
       }));
+      parsed.match = sanitizeMatch(parsed.match);
       return parsed as OverlayState;
     }
   } catch { /* ignore */ }
-  return { ...DEFAULT_STATE, updatedAt: Date.now() };
+  return { ...DEFAULT_STATE, match: { ...DEFAULT_MATCH }, updatedAt: Date.now() };
 }
 
 function saveState(token: string, state: OverlayState) {
@@ -95,6 +141,7 @@ function sanitizeState(input: unknown): OverlayState | null {
     title: String(obj.title ?? DEFAULT_STATE.title),
     subtitle: String(obj.subtitle ?? DEFAULT_STATE.subtitle),
     teams,
+    match: sanitizeMatch(obj.match),
     updatedAt: Date.now(),
   };
 }
@@ -109,7 +156,6 @@ function applyAction(
 ): OverlayState {
   if (!VALID_TYPES.has(type as keyof SubScores)) return state;
   const t = type as keyof SubScores;
-  // teamRef can be team id or 0-based index
   let team = state.teams.find((x) => x.id === teamRef);
   if (!team) {
     const idx = Number(teamRef);
@@ -139,8 +185,6 @@ router.put("/overlay/:token", (req: Request, res: Response) => {
   return res.json(sanitized);
 });
 
-// Streamdeck-friendly increment: works as GET or POST.
-// /api/overlay/:token/score?team=t1&type=hooks&delta=1
 function handleScore(req: Request, res: Response) {
   const { token } = req.params;
   if (!isValidToken(token)) return res.status(400).json({ error: "invalid token" });
@@ -158,8 +202,6 @@ function handleScore(req: Request, res: Response) {
   const next = applyAction(state, team, type, delta);
   saveState(token, next);
 
-  // Send a tiny HTML response so a Streamdeck "Open Website" button doesn't
-  // open a noisy JSON page. Headless callers can just look at status.
   if ((req.query.format ?? "").toString() === "json") {
     return res.json(next);
   }
