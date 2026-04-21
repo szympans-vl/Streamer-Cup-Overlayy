@@ -93,8 +93,10 @@ body.overlay-mode #root {
   top: 0;
   left: 0;
   right: 0;
-  height: 170px;
-  background: linear-gradient(180deg, rgba(0,0,0,.92) 0%, rgba(10,10,10,.85) 70%, rgba(10,10,10,0) 100%);
+  height: 180px;
+  background: linear-gradient(180deg, rgba(0,0,0,.98) 0%, rgba(0,0,0,.95) 70%, rgba(0,0,0,0) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   display: flex;
   align-items: flex-start;
   padding-top: 18px;
@@ -172,7 +174,7 @@ body.overlay-mode #root {
 }
 
 .team-name {
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .06em;
@@ -198,14 +200,14 @@ body.overlay-mode #root {
 }
 
 .score-icon {
-  width: 22px;
-  height: 22px;
+  width: 30px;
+  height: 30px;
   filter: drop-shadow(0 0 4px rgba(255,255,255,.25));
 }
 
 .score-value {
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 700;
   color: #fff;
   min-width: 14px;
