@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Cinzel', serif;
+  --font-sans: 'Inter', sans-serif;
+}
+
+:root {
+  --bg: #0a0a0a;
+  --panel: #141414;
+  --panel-2: #1c1c1c;
+  --border: #2a2a2a;
+  --text: #f5f5f5;
+  --muted: #9a9a9a;
+  --accent: #c8102e;
+  --accent-2: #8b0000;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Overlay page must be transparent for OBS */
+body.overlay-mode,
+body.overlay-mode #root {
+  background: transparent !important;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding: .55rem 1rem;
+  border-radius: .5rem;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 500;
+  transition: all .15s ease;
+  font-size: .95rem;
+}
+.btn:hover { background: #262626; }
+.btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-accent:hover { background: #e11d3a; }
+.btn-ghost { background: transparent; }
+.btn-sm { padding: .3rem .6rem; font-size: .85rem; }
+.btn-icon { padding: .35rem .55rem; }
+
+.input {
+  width: 100%;
+  padding: .55rem .8rem;
+  border-radius: .45rem;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: .95rem;
+  outline: none;
+}
+.input:focus { border-color: var(--accent); }
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  padding: 1.25rem;
+}
+
+/* OBS overlay viewport: a fixed 1920x1080 stage */
+.stage {
+  width: 1920px;
+  height: 1080px;
+  position: relative;
+}
+
+/* Title bar at top of overlay */
+.title-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 140px;
+  background: linear-gradient(180deg, rgba(0,0,0,.92) 0%, rgba(10,10,10,.85) 70%, rgba(10,10,10,0) 100%);
+  display: flex;
+  align-items: flex-start;
+  padding-top: 18px;
+}
+
+.title-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 14px;
+  text-align: center;
+}
+
+.title-main {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 0 18px rgba(200,16,46,.55), 0 2px 0 #000;
+  letter-spacing: .12em;
+}
+
+.title-sub {
+  margin-top: 6px;
+  font-size: 14px;
+  letter-spacing: .35em;
+  color: #c8102e;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.team-strip {
+  display: flex;
+  gap: 8px;
+  padding: 0 24px;
+  width: 100%;
+  margin-top: 18px;
+  align-items: center;
+}
+
+.team-strip-left, .team-strip-right {
+  display: flex;
+  gap: 12px;
+  flex: 1;
+}
+.team-strip-right { justify-content: flex-end; }
+
+.team-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  background: linear-gradient(180deg, rgba(20,20,20,.92), rgba(10,10,10,.92));
+  border: 1px solid rgba(200,16,46,.4);
+  border-radius: 10px;
+  min-width: 220px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.5);
+}
+
+.team-color {
+  width: 8px;
+  height: 44px;
+  border-radius: 4px;
+  background: var(--team-color, #c8102e);
+  box-shadow: 0 0 12px var(--team-color, #c8102e);
+}
+
+.team-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.team-name {
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.team-points {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--team-color, #c8102e);
+  line-height: 1;
+}
+
+.team-points-label {
+  font-size: 10px;
+  letter-spacing: .3em;
+  color: #888;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* Editor preview wraps the 1920x1080 stage and scales it to fit */
+.preview-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background:
+    linear-gradient(45deg, #1a1a1a 25%, transparent 25%),
+    linear-gradient(-45deg, #1a1a1a 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1a1a1a 75%),
+    linear-gradient(-45deg, transparent 75%, #1a1a1a 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  background-color: #0e0e0e;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.preview-scale {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+}

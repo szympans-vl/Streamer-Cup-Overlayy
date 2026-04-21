@@ -1,0 +1,44 @@
+import type { OverlayState, Team } from "../types";
+
+function TeamCard({ team }: { team: Team }) {
+  return (
+    <div className="team-card" style={{ ["--team-color" as string]: team.color }}>
+      <div className="team-color" />
+      <div className="team-info">
+        <div className="team-name">{team.name}</div>
+        <div className="team-points-label">Points</div>
+      </div>
+      <div className="team-points">{team.points}</div>
+    </div>
+  );
+}
+
+export default function Overlay({ state }: { state: OverlayState }) {
+  const half = Math.ceil(state.teams.length / 2);
+  const left = state.teams.slice(0, half);
+  const right = state.teams.slice(half);
+
+  return (
+    <div className="stage">
+      <div className="title-bar">
+        <div className="team-strip">
+          <div className="team-strip-left">
+            {left.map((t) => (
+              <TeamCard key={t.id} team={t} />
+            ))}
+          </div>
+          <div style={{ width: 520 }} />
+          <div className="team-strip-right">
+            {right.map((t) => (
+              <TeamCard key={t.id} team={t} />
+            ))}
+          </div>
+        </div>
+        <div className="title-center">
+          <div className="title-main">{state.title}</div>
+          <div className="title-sub">{state.subtitle}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
