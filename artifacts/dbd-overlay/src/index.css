@@ -80,16 +80,15 @@ body.overlay-mode #root { background: transparent !important; }
    ============================================================ */
 .lb-wrap {
   position: absolute;
-  top: 28px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 1280px;
+  top: 32px;
+  left: 32px;
+  right: 32px;
   z-index: 5;
 }
 
 .lb-panel {
   position: relative;
-  padding: 22px 36px 28px;
+  padding: 28px 56px 36px;
   -webkit-clip-path: polygon(
     24px 0, calc(100% - 24px) 0, 100% 24px,
     100% calc(100% - 24px), calc(100% - 24px) 100%,
@@ -127,31 +126,31 @@ body.overlay-mode #root { background: transparent !important; }
   position: relative;
   z-index: 2;
   text-align: center;
-  margin-bottom: 18px;
+  margin-bottom: 24px;
 }
 .lb-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  font-size: 12px;
-  letter-spacing: .55em;
+  gap: 18px;
+  font-size: 16px;
+  letter-spacing: .6em;
   color: var(--accent);
   font-weight: 700;
   text-transform: uppercase;
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 .lb-eyebrow-line {
-  width: 48px; height: 1px;
+  width: 80px; height: 1px;
   background: linear-gradient(90deg, transparent, var(--accent), transparent);
 }
 .lb-title {
   font-family: var(--font-display);
-  font-size: 44px;
+  font-size: 64px;
   font-weight: 800;
   line-height: 1;
   color: #fff;
-  text-shadow: 0 0 22px rgba(255,31,61,.55), 0 2px 0 #000;
-  letter-spacing: .15em;
+  text-shadow: 0 0 28px rgba(255,31,61,.55), 0 3px 0 #000;
+  letter-spacing: .16em;
 }
 
 .lb-table {
@@ -162,20 +161,20 @@ body.overlay-mode #root { background: transparent !important; }
 .lb-table-head,
 .lb-row {
   display: grid;
-  grid-template-columns: 56px 8px 1fr 130px 130px 130px 130px;
+  grid-template-columns: 90px 12px 1fr 200px 200px 200px 220px;
   align-items: center;
-  gap: 14px;
+  gap: 22px;
 }
 
 .lb-table-head {
-  padding: 8px 14px;
-  font-size: 11px;
-  letter-spacing: .35em;
-  color: rgba(255,255,255,.45);
+  padding: 10px 22px;
+  font-size: 14px;
+  letter-spacing: .4em;
+  color: rgba(255,255,255,.5);
   font-weight: 700;
   text-transform: uppercase;
-  border-bottom: 1px solid rgba(255,31,61,.25);
-  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(255,31,61,.3);
+  margin-bottom: 10px;
 }
 .lb-th { text-align: center; }
 .lb-th-rank { text-align: center; }
@@ -189,34 +188,33 @@ body.overlay-mode #root { background: transparent !important; }
 .lb-table-body {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
 }
 
 .lb-row {
   position: relative;
-  padding: 10px 14px;
-  background: linear-gradient(90deg, rgba(255,255,255,.02), rgba(255,255,255,0));
-  border-left: 3px solid var(--team-color, var(--accent));
-  transition: background .2s ease;
+  padding: 18px 22px;
+  background: linear-gradient(90deg, rgba(255,255,255,.04), rgba(255,255,255,0));
+  border-left: 5px solid var(--team-color, var(--accent));
 }
-.lb-row:hover { background: rgba(255,255,255,.04); }
 
 .lb-row-rank {
   font-family: var(--font-mono);
-  font-size: 18px;
+  font-size: 32px;
   font-weight: 700;
   color: rgba(255,255,255,.45);
   letter-spacing: .05em;
   text-align: center;
+  line-height: 1;
 }
 .lb-row-color {
-  width: 8px;
-  height: 28px;
+  width: 12px;
+  height: 48px;
   background: var(--team-color, var(--accent));
-  box-shadow: 0 0 10px var(--team-color, var(--accent));
+  box-shadow: 0 0 14px var(--team-color, var(--accent));
 }
 .lb-row-name {
-  font-size: 22px;
+  font-size: 38px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: .08em;
@@ -224,37 +222,39 @@ body.overlay-mode #root { background: transparent !important; }
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  text-shadow: 0 1px 0 #000;
+  text-shadow: 0 2px 0 #000;
+  line-height: 1;
 }
 .lb-row-score {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  background: rgba(0,0,0,.4);
+  gap: 14px;
+  background: rgba(0,0,0,.45);
   border: 1px solid rgba(255,255,255,.06);
-  padding: 6px 14px;
+  padding: 10px 18px;
 }
 .lb-row-score-icon {
-  width: 26px; height: 26px;
+  width: 38px; height: 38px;
   filter: drop-shadow(0 0 4px rgba(255,255,255,.25));
 }
 .lb-row-score-value {
   font-family: var(--font-mono);
-  font-size: 22px;
+  font-size: 34px;
   font-weight: 700;
   color: #fff;
-  min-width: 18px;
+  min-width: 28px;
   text-align: center;
   line-height: 1;
 }
 .lb-row-total {
   font-family: var(--font-mono);
-  font-size: 30px;
+  font-size: 48px;
   font-weight: 800;
   color: var(--accent);
   text-align: center;
-  text-shadow: 0 0 12px rgba(255,31,61,.55);
+  text-shadow: 0 0 16px rgba(255,31,61,.55);
+  line-height: 1;
 }
 
 /* ============================================================
@@ -288,10 +288,9 @@ body.overlay-mode #root { background: transparent !important; }
    ============================================================ */
 .match-stage {
   position: absolute;
-  top: 380px;   /* clears the scoreboard leaderboard panel above */
-  left: 0; right: 0; bottom: 0;
+  inset: 0;          /* full 1920x1080 — separate OBS browser source */
   overflow: hidden;
-  background: rgba(5,6,9,.95);
+  background: rgba(5,6,9,.97);
   color: #fff;
   display: flex;
   flex-direction: column;
@@ -318,22 +317,23 @@ body.overlay-mode #root { background: transparent !important; }
 .match-header {
   position: relative;
   z-index: 2;
-  padding: 30px 80px 0;
+  padding: 50px 80px 0;
   text-align: center;
+  flex-shrink: 0;
 }
 
 .match-eyebrow {
-  font-size: 18px;
+  font-size: 20px;
   letter-spacing: .6em;
   color: var(--accent);
   text-transform: uppercase;
   font-weight: 700;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .match-title {
   font-family: var(--font-display);
-  font-size: 78px;
+  font-size: 88px;
   letter-spacing: .16em;
   font-weight: 800;
   text-shadow: 0 0 36px rgba(255,31,61,.55), 0 4px 0 #000;
@@ -347,17 +347,18 @@ body.overlay-mode #root { background: transparent !important; }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 60px;
-  padding: 20px 100px 0;
+  gap: 100px;
+  padding: 40px 120px;
+  min-height: 0;
 }
 
 .match-card {
   flex: 1;
-  max-width: 720px;
+  max-width: 760px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 22px;
 }
 
 .match-card-label {
@@ -446,11 +447,12 @@ body.overlay-mode #root { background: transparent !important; }
 .match-loading {
   position: relative;
   z-index: 2;
-  padding: 0 140px 56px;
+  padding: 0 160px 70px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 18px;
+  flex-shrink: 0;
 }
 
 .match-loading-text {
