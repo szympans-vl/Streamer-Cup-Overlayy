@@ -243,7 +243,10 @@ body.overlay-mode #root {
 /* ============ Match loading overlay ============ */
 .match-stage {
   position: absolute;
-  inset: 0;
+  top: 180px;   /* leave the scoreboard title bar visible above */
+  left: 0;
+  right: 0;
+  bottom: 0;
   overflow: hidden;
   background: rgba(5,5,8,.92);
   color: #fff;
@@ -253,7 +256,10 @@ body.overlay-mode #root {
 
 .match-bg {
   position: absolute;
-  inset: -40px;
+  top: -40px;
+  left: -40px;
+  right: -40px;
+  bottom: -40px;
   background-size: cover;
   background-position: center;
   filter: blur(28px) brightness(.45) saturate(1.1);
@@ -272,7 +278,7 @@ body.overlay-mode #root {
 .match-header {
   position: relative;
   z-index: 2;
-  padding: 56px 80px 0;
+  padding: 28px 80px 0;
   text-align: center;
 }
 
