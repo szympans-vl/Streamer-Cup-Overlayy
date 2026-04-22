@@ -20,8 +20,6 @@ type MatchState = {
   killerId: string | null;
   mapId: string | null;
   loadingTexts: [string, string, string];
-  killerImages: Record<string, string>;
-  mapImages: Record<string, string>;
 };
 
 type OverlayState = {
@@ -37,8 +35,6 @@ const DEFAULT_MATCH: MatchState = {
   killerId: null,
   mapId: null,
   loadingTexts: ["Loading match…", "Get ready…", "Match starting soon"],
-  killerImages: {},
-  mapImages: {},
 };
 
 const DEFAULT_STATE: OverlayState = {
@@ -68,16 +64,6 @@ function fileFor(token: string) {
 function sanitizeMatch(input: unknown): MatchState {
   if (!input || typeof input !== "object") return { ...DEFAULT_MATCH };
   const m = input as Record<string, unknown>;
-  const ki = (m.killerImages && typeof m.killerImages === "object") ? m.killerImages as Record<string, unknown> : {};
-  const mi = (m.mapImages && typeof m.mapImages === "object") ? m.mapImages as Record<string, unknown> : {};
-  const cleanRecord = (r: Record<string, unknown>): Record<string, string> => {
-    const out: Record<string, string> = {};
-    for (const k of Object.keys(r)) {
-      const v = r[k];
-      if (typeof v === "string" && v.length < 4096) out[k] = v;
-    }
-    return out;
-  };
   const rawTexts = Array.isArray(m.loadingTexts) ? m.loadingTexts : [];
   const fallback = DEFAULT_MATCH.loadingTexts;
   // Backwards compat: old shape used `loadingText` (single string)
@@ -94,8 +80,6 @@ function sanitizeMatch(input: unknown): MatchState {
     killerId: m.killerId == null ? null : String(m.killerId),
     mapId: m.mapId == null ? null : String(m.mapId),
     loadingTexts,
-    killerImages: cleanRecord(ki),
-    mapImages: cleanRecord(mi),
   };
 }
 

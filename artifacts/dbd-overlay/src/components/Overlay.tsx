@@ -2,10 +2,10 @@ import type { OverlayState, Team } from "../types";
 import { SCORE_TYPES } from "../types";
 import { ICONS } from "../icons";
 
-function TeamCard({ team }: { team: Team }) {
+function TeamCard({ team, side }: { team: Team; side: "left" | "right" }) {
   return (
-    <div className="team-card" style={{ ["--team-color" as string]: team.color }}>
-      <div className="team-color" />
+    <div className={`team-card team-card-${side}`} style={{ ["--team-color" as string]: team.color }}>
+      <div className="team-color-bar" />
       <div className="team-info">
         <div className="team-name">{team.name}</div>
         <div className="team-scores">
@@ -29,22 +29,25 @@ export default function Overlay({ state }: { state: OverlayState }) {
   return (
     <div className="stage">
       <div className="title-bar">
-        <div className="team-strip">
-          <div className="team-strip-left">
-            {left.map((t) => (
-              <TeamCard key={t.id} team={t} />
-            ))}
-          </div>
-          <div style={{ width: 540 }} />
-          <div className="team-strip-right">
-            {right.map((t) => (
-              <TeamCard key={t.id} team={t} />
-            ))}
-          </div>
+        <div className="title-bar-bg" />
+        <div className="title-bar-scanlines" />
+
+        <div className="team-strip team-strip-l">
+          {left.map((t) => (<TeamCard key={t.id} team={t} side="left" />))}
         </div>
+
         <div className="title-center">
+          <div className="title-eyebrow">
+            <span className="title-eyebrow-dot" />
+            <span>{state.subtitle}</span>
+            <span className="title-eyebrow-dot" />
+          </div>
           <div className="title-main">{state.title}</div>
-          <div className="title-sub">{state.subtitle}</div>
+          <div className="title-underline" />
+        </div>
+
+        <div className="team-strip team-strip-r">
+          {right.map((t) => (<TeamCard key={t.id} team={t} side="right" />))}
         </div>
       </div>
     </div>

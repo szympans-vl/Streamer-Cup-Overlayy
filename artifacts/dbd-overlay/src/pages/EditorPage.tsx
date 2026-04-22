@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   useOverlayStore,
   getOrCreateToken,
@@ -7,11 +7,11 @@ import {
   buildScoreUrl,
 } from "../store";
 import Overlay from "../components/Overlay";
-import { DEFAULT_STATE, SCORE_TYPES, type ScoreType, type Team } from "../types";
+import MatchOverlay from "../components/MatchOverlay";
+import SearchablePicker, { type PickerOption } from "../components/SearchablePicker";
+import { DEFAULT_STATE, SCORE_TYPES, type ScoreType, type Team, type MatchState } from "../types";
 import { ICONS } from "../icons";
-import MatchEditor from "./MatchEditor";
-
-type Tab = "scoreboard" | "match";
+import { KILLERS, MAPS } from "../data/dbd";
 
 const PALETTE = [
   "#c8102e", "#3b82f6", "#10b981", "#f59e0b",
@@ -21,6 +21,10 @@ const PALETTE = [
 
 function uid() {
   return "t" + Math.random().toString(36).slice(2, 9);
+}
+
+function buildMatchOverlayUrl(token: string) {
+  return buildOverlayUrl(token).replace(/\/overlay(\?|$)/, "/match$1");
 }
 
 function CopyField({ label, value }: { label: string; value: string }) {
@@ -43,6 +47,26 @@ function CopyField({ label, value }: { label: string; value: string }) {
   );
 }
 
+function LinkRow({ label, url, hint }: { label: string; url: string; hint?: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <div style={{ marginBottom: 14 }}>
+      <div style={{ fontSize: 12, color: "var(--muted)", marginBottom: 4, fontWeight: 600, letterSpacing: ".05em" }}>{label}</div>
+      <div style={{ display: "flex", gap: 6 }}>
+        <input className="input" readOnly value={url} onFocus={(e) => e.currentTarget.select()} style={{ fontSize: 12 }} />
+        <button
+          className="btn btn-accent btn-sm"
+          onClick={async () => {
+            try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* ignore */ }
+          }}
+        >{copied ? "Copied!" : "Copy"}</button>
+        <a className="btn btn-sm" href={url} target="_blank" rel="noreferrer">Open</a>
+      </div>
+      {hint && <div style={{ color: "var(--muted)", fontSize: 12, marginTop: 6 }}>{hint}</div>}
+    </div>
+  );
+}
+
 export default function EditorPage() {
   // Ensure URL contains key (so this becomes a private link)
   useEffect(() => {
@@ -56,11 +80,10 @@ export default function EditorPage() {
 
   const token = getOrCreateToken();
   const { state, setState, loaded } = useOverlayStore(token, { pollMs: 1500 });
-  const [tab, setTab] = useState<Tab>("scoreboard");
 
   const [editorUrl, setEditorUrl] = useState("");
   const [overlayUrl, setOverlayUrl] = useState("");
-  const [copied, setCopied] = useState(false);
+  const [matchUrl, setMatchUrl] = useState("");
   const [streamdeckTeamId, setStreamdeckTeamId] = useState<string>("");
 
   const previewRef = useRef<HTMLDivElement>(null);
@@ -69,6 +92,7 @@ export default function EditorPage() {
   useEffect(() => {
     setEditorUrl(buildEditorUrl(token));
     setOverlayUrl(buildOverlayUrl(token));
+    setMatchUrl(buildMatchOverlayUrl(token));
   }, [token]);
 
   useEffect(() => {
@@ -149,11 +173,21 @@ export default function EditorPage() {
     window.location.href = url.toString();
   };
 
-  const copyOverlay = async () => {
-    try { await navigator.clipboard.writeText(overlayUrl); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* ignore */ }
-  };
-
   const selectedTeam = state.teams.find((t) => t.id === streamdeckTeamId) ?? state.teams[0];
+
+  // Match controls
+  const m: MatchState = state.match;
+  const updateMatch = (patch: Partial<MatchState>) => {
+    setState((prev) => ({ ...prev, match: { ...prev.match, ...patch } }));
+  };
+  const killerOptions: PickerOption[] = useMemo(
+    () => KILLERS.map((k) => ({ id: k.id, label: k.name, imageUrl: k.imageUrl })),
+    [],
+  );
+  const mapOptions: PickerOption[] = useMemo(
+    () => MAPS.map((mp) => ({ id: mp.id, label: mp.name, sublabel: mp.realm, imageUrl: mp.imageUrl })),
+    [],
+  );
 
   return (
     <div style={{ minHeight: "100vh", padding: "24px 28px" }}>
@@ -167,82 +201,38 @@ export default function EditorPage() {
           </div>
         </div>
         <div style={{ display: "flex", gap: 8 }}>
-          {tab === "scoreboard" && (
-            <>
-              <button className="btn" onClick={resetScores}>Reset Scores</button>
-              <button className="btn" onClick={resetAll}>Reset All</button>
-            </>
-          )}
+          <button className="btn" onClick={resetScores}>Reset Scores</button>
+          <button className="btn" onClick={resetAll}>Reset All</button>
         </div>
       </header>
 
-      <div style={{ display: "flex", gap: 8, marginBottom: 20, borderBottom: "1px solid var(--border)" }}>
-        <button
-          className="btn btn-ghost"
-          onClick={() => setTab("scoreboard")}
-          style={{
-            borderRadius: 0,
-            border: "none",
-            borderBottom: tab === "scoreboard" ? "2px solid var(--accent)" : "2px solid transparent",
-            color: tab === "scoreboard" ? "var(--text)" : "var(--muted)",
-            paddingBottom: 10,
-          }}
-        >
-          Scoreboard
-        </button>
-        <button
-          className="btn btn-ghost"
-          onClick={() => setTab("match")}
-          style={{
-            borderRadius: 0,
-            border: "none",
-            borderBottom: tab === "match" ? "2px solid var(--accent)" : "2px solid transparent",
-            color: tab === "match" ? "var(--text)" : "var(--muted)",
-            paddingBottom: 10,
-          }}
-        >
-          Match Loading
-        </button>
-      </div>
-
-      {tab === "match" ? (
-        <MatchEditor token={token} />
-      ) : (
       <div style={{ display: "grid", gridTemplateColumns: "1.1fr .9fr", gap: 24 }}>
-        {/* Left column */}
+        {/* ============ Left column: previews + links ============ */}
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <div className="card">
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
               <div style={{ fontWeight: 600 }}>Live Preview</div>
-              <div style={{ fontSize: 12, color: "var(--muted)" }}>1920 × 1080</div>
+              <div style={{ fontSize: 12, color: "var(--muted)" }}>1920 × 1080 — scoreboard {m.visible ? "+ match overlay" : ""}</div>
             </div>
             <div className="preview-frame" ref={previewRef}>
               <div className="preview-scale" style={{ transform: `scale(${scale})`, width: 1920, height: 1080 }}>
                 <Overlay state={state} />
+                {m.visible && <MatchOverlay state={state} />}
               </div>
             </div>
           </div>
 
           <div className="card">
             <div style={{ fontWeight: 600, marginBottom: 8 }}>Your Private Links</div>
-            <div style={{ color: "var(--muted)", fontSize: 13, marginBottom: 12 }}>
-              These URLs include your private key. Anyone with these links can view or change the overlay — keep them to yourself.
+            <div style={{ color: "var(--muted)", fontSize: 13, marginBottom: 14 }}>
+              Each URL includes your private key. Anyone with these links can view or change the overlay — keep them to yourself. In OBS, add a <strong>Browser Source</strong> at <strong>1920 × 1080</strong>.
             </div>
 
-            <CopyField label="Editor (this page — bookmark it)" value={editorUrl} />
-            <div>
-              <div style={{ fontSize: 12, color: "var(--muted)", marginBottom: 4 }}>OBS Browser Source URL</div>
-              <div style={{ display: "flex", gap: 6 }}>
-                <input className="input" readOnly value={overlayUrl} onFocus={(e) => e.currentTarget.select()} style={{ fontSize: 12 }} />
-                <button className="btn btn-accent btn-sm" onClick={copyOverlay}>{copied ? "Copied!" : "Copy"}</button>
-                <a className="btn btn-sm" href={overlayUrl} target="_blank" rel="noreferrer">Open</a>
-              </div>
-              <div style={{ color: "var(--muted)", fontSize: 12, marginTop: 6 }}>
-                In OBS: add a <strong>Browser Source</strong>, paste this URL, set Width <strong>1920</strong>, Height <strong>1080</strong>.
-              </div>
-            </div>
+            <LinkRow label="EDITOR (this page — bookmark it)" url={editorUrl} />
+            <LinkRow label="SCOREBOARD — OBS browser source #1" url={overlayUrl} hint="Always-on top bar with team names and scores." />
+            <LinkRow label="MATCH LOADING — OBS browser source #2" url={matchUrl} hint="Killer & map reveal. Toggle Show / Hide below to control it on stream." />
 
-            <div style={{ marginTop: 14 }}>
+            <div style={{ marginTop: 6 }}>
               <button className="btn btn-sm" onClick={newPrivateLink}>Generate new private link</button>
             </div>
           </div>
@@ -285,7 +275,7 @@ export default function EditorPage() {
           </div>
         </div>
 
-        {/* Right column — Editor */}
+        {/* ============ Right column: editors ============ */}
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <div className="card">
             <div style={{ fontWeight: 600, marginBottom: 12 }}>Title</div>
@@ -353,9 +343,67 @@ export default function EditorPage() {
               ))}
             </div>
           </div>
+
+          {/* ============ Match Loading controls ============ */}
+          <div className="card">
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
+              <div style={{ fontWeight: 600 }}>Match Loading Overlay</div>
+              <button
+                className={"btn btn-sm " + (m.visible ? "btn-accent" : "")}
+                onClick={() => updateMatch({ visible: !m.visible })}
+              >
+                {m.visible ? "● Visible — click to hide" : "○ Hidden — click to show"}
+              </button>
+            </div>
+            <div style={{ color: "var(--muted)", fontSize: 12, marginBottom: 14 }}>
+              Photos for killers & maps come from <code>src/data/photos.ts</code> — edit that file to set image URLs once and they're remembered.
+            </div>
+
+            <div style={{ marginBottom: 12 }}>
+              <label style={{ fontSize: 12, color: "var(--muted)", display: "block", marginBottom: 4 }}>Killer</label>
+              <SearchablePicker
+                options={killerOptions}
+                value={m.killerId}
+                onChange={(id) => updateMatch({ killerId: id })}
+                placeholder="Search killers…"
+              />
+            </div>
+
+            <div style={{ marginBottom: 16 }}>
+              <label style={{ fontSize: 12, color: "var(--muted)", display: "block", marginBottom: 4 }}>Map</label>
+              <SearchablePicker
+                options={mapOptions}
+                value={m.mapId}
+                onChange={(id) => updateMatch({ mapId: id })}
+                placeholder="Search maps…"
+              />
+            </div>
+
+            <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 4 }}>Loading bar text (rotates every 5–10s)</div>
+            {[0, 1, 2].map((i) => {
+              const current = Array.isArray(m.loadingTexts) ? m.loadingTexts : [];
+              return (
+                <div key={i} style={{ marginBottom: 8 }}>
+                  <input
+                    className="input"
+                    value={current[i] ?? ""}
+                    onChange={(e) => {
+                      const next: [string, string, string] = [
+                        current[0] ?? "",
+                        current[1] ?? "",
+                        current[2] ?? "",
+                      ];
+                      next[i] = e.target.value;
+                      updateMatch({ loadingTexts: next });
+                    }}
+                    placeholder={i === 0 ? "Loading match…" : i === 1 ? "Get ready…" : "Match starting soon"}
+                  />
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
-      )}
     </div>
   );
 }

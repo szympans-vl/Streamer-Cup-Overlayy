@@ -24,8 +24,6 @@ export type MatchState = {
   killerId: string | null;
   mapId: string | null;
   loadingTexts: [string, string, string];
-  killerImages: Record<string, string>;
-  mapImages: Record<string, string>;
 };
 
 export type OverlayState = {
@@ -41,8 +39,6 @@ export const DEFAULT_MATCH: MatchState = {
   killerId: null,
   mapId: null,
   loadingTexts: ["Loading match…", "Get ready…", "Match starting soon"],
-  killerImages: {},
-  mapImages: {},
 };
 
 export const DEFAULT_STATE: OverlayState = {

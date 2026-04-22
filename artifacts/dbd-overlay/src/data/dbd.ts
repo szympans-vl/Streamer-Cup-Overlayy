@@ -1,28 +1,35 @@
-export type Killer = { id: string; name: string };
-export type DbdMap = { id: string; realm: string; name: string };
+import { KILLER_PHOTOS, MAP_PHOTOS } from "./photos";
 
-export const KILLERS: Killer[] = [
-  { id: "huntress", name: "Huntress" },
-  { id: "blight", name: "Blight" },
-  { id: "oni", name: "Oni" },
-  { id: "pig", name: "Pig" },
-  { id: "ghoul", name: "Ghoul" },
-  { id: "houndmaster", name: "Houndmaster" },
-  { id: "doctor", name: "Doctor" },
-  { id: "hilli", name: "Hilli" },
-  { id: "deathslinger", name: "Deathslinger" },
-  { id: "nemesis", name: "Nemesis" },
-  { id: "plague", name: "Plague" },
-  { id: "clown", name: "Clown" },
-  { id: "knight", name: "Knight" },
+export type Killer = { id: string; name: string; imageUrl: string };
+export type DbdMap = { id: string; realm: string; name: string; imageUrl: string };
+
+const RAW_KILLERS: Array<[string, string]> = [
+  ["huntress", "Huntress"],
+  ["blight", "Blight"],
+  ["oni", "Oni"],
+  ["pig", "Pig"],
+  ["ghoul", "Ghoul"],
+  ["houndmaster", "Houndmaster"],
+  ["doctor", "Doctor"],
+  ["hilli", "Hilli"],
+  ["deathslinger", "Deathslinger"],
+  ["nemesis", "Nemesis"],
+  ["plague", "Plague"],
+  ["clown", "Clown"],
+  ["knight", "Knight"],
 ];
 
-function mkMap(realm: string, name: string): DbdMap {
-  const id = `${realm}__${name}`
+export const KILLERS: Killer[] = RAW_KILLERS.map(([id, name]) => ({
+  id,
+  name,
+  imageUrl: KILLER_PHOTOS[id] ?? "",
+}));
+
+function mkMapId(realm: string, name: string): string {
+  return `${realm}__${name}`
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
-  return { id, realm, name };
 }
 
 const RAW_MAPS: Array<[string, string]> = [
@@ -45,7 +52,10 @@ const RAW_MAPS: Array<[string, string]> = [
 
 const _seen = new Set<string>();
 export const MAPS: DbdMap[] = RAW_MAPS
-  .map(([r, n]) => mkMap(r, n))
+  .map(([realm, name]) => {
+    const id = mkMapId(realm, name);
+    return { id, realm, name, imageUrl: MAP_PHOTOS[id] ?? "" };
+  })
   .filter((m) => (_seen.has(m.id) ? false : (_seen.add(m.id), true)));
 
 export function killerById(id: string | null | undefined): Killer | undefined {

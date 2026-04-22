@@ -43,10 +43,10 @@ export default function MatchOverlay({ state }: { state: OverlayState }) {
 
   const killer = killerById(m.killerId);
   const dbdMap = mapById(m.mapId);
-  const killerImg = killer ? m.killerImages[killer.id] : undefined;
-  const mapImg = dbdMap ? m.mapImages[dbdMap.id] : undefined;
+  const killerImg = killer?.imageUrl || undefined;
+  const mapImg = dbdMap?.imageUrl || undefined;
 
-  const bgImg = killerImg || mapImg;
+  const bgImg = mapImg || killerImg;
   const texts = Array.isArray(m.loadingTexts) ? m.loadingTexts : [];
   const currentText = texts[textIndex] || texts[0] || "";
 

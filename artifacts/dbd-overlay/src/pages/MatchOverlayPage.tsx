@@ -12,7 +12,7 @@ export default function MatchOverlayPage() {
   }, []);
 
   return (
-    <div className="stage">
+    <div className="stage" style={{ background: "transparent" }}>
       <MatchOverlay state={state} />
     </div>
   );
