@@ -211,13 +211,39 @@ export default function EditorPage() {
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <div className="card">
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-              <div style={{ fontWeight: 600 }}>Live Preview</div>
-              <div style={{ fontSize: 12, color: "var(--muted)" }}>1920 × 1080 — scoreboard {m.visible ? "+ match overlay" : ""}</div>
+              <div style={{ fontWeight: 600 }}>Scoreboard Preview</div>
+              <div style={{ fontSize: 12, color: "var(--muted)" }}>1920 × 1080 — OBS source #1</div>
             </div>
             <div className="preview-frame" ref={previewRef}>
               <div className="preview-scale" style={{ transform: `scale(${scale})`, width: 1920, height: 1080 }}>
                 <Overlay state={state} />
-                {m.visible && <MatchOverlay state={state} />}
+              </div>
+            </div>
+          </div>
+
+          <div className="card">
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+              <div style={{ fontWeight: 600 }}>Match Loading Preview</div>
+              <div style={{ fontSize: 12, color: "var(--muted)" }}>
+                1920 × 1080 — OBS source #2 · {m.visible ? "VISIBLE" : "HIDDEN"}
+              </div>
+            </div>
+            <div className="preview-frame">
+              <div className="preview-scale" style={{ transform: `scale(${scale})`, width: 1920, height: 1080 }}>
+                {m.visible ? (
+                  <div className="stage" style={{ background: "transparent" }}>
+                    <MatchOverlay state={state} />
+                  </div>
+                ) : (
+                  <div style={{
+                    position: "absolute", inset: 0, display: "flex",
+                    alignItems: "center", justifyContent: "center",
+                    color: "rgba(255,255,255,.35)", fontSize: 64,
+                    fontFamily: "var(--font-display)", letterSpacing: ".25em",
+                  }}>
+                    HIDDEN
+                  </div>
+                )}
               </div>
             </div>
           </div>
