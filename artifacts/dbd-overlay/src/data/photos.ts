@@ -23,13 +23,20 @@ export const KILLER_PHOTOS: Record<string, string> = {
     "https://deadbydaylight.com/static/9df1bc372b5ac7892b0b61d114720944/09b1d/DBD_GELATO_WEBPAGE_Character_Page_KILLER_CHARACTER_ONLY_425ce91cd7.png",
   houndmaster:
     "https://static.wikia.nocookie.net/villains/images/e/e4/Houndmaster.png/revision/latest?cb=20250827184426.png",
-  doctor: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQTaWt98vcGN7ganb02Uf_P8-eKC2Z57doMQ&s",
-  hilli: "",
-  deathslinger: "",
-  nemesis: "",
-  plague: "",
-  clown: "",
-  knight: "",
+  doctor:
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQTaWt98vcGN7ganb02Uf_P8-eKC2Z57doMQ&s.png",
+  hilli:
+    "https://deadbydaylight.com/static/b2296c4b7485cabc0b79cc205fc14b13/83e3b/DBD_Killer_Hillbilly_only_e3d5fe3977.png",
+  deathslinger:
+    "https://deadbydaylight.com/static/19d0fe628ace98ffe58686d956af6397/ac027/DBD_Killer_Deathslinger_only_ffbf514957.png",
+  nemesis:
+    "https://deadbydaylight.com/static/40f14945a0bb25c8ade4b655067e2b7b/ce606/DBD_Killer_Nemesis_only_1f21d6c597.png",
+  plague:
+    "https://deadbydaylight.com/static/2c332894590eb9a0dbf89e3c2c6d8400/1dc7c/DBD_Killer_Plague_only_418a9c3f53.png",
+  clown:
+    "https://deadbydaylight.com/static/b6629de77d94f595b115f99f031a421e/cf044/DBD_Killer_Clown_only_266fa0018c.png",
+  knight:
+    "https://deadbydaylight.wiki.gg/images/K30_TheKnight_Portrait.png?b89c9d.png",
 };
 
 export const MAP_PHOTOS: Record<string, string> = {
