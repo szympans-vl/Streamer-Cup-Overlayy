@@ -36,7 +36,7 @@ export const KILLER_PHOTOS: Record<string, string> = {
   clown:
     "https://deadbydaylight.com/static/b6629de77d94f595b115f99f031a421e/cf044/DBD_Killer_Clown_only_266fa0018c.png",
   knight:
-    "https://deadbydaylight.com/static/31c5ecfd7979d01016dafb3031176deb/cac3b/DBD_Killer_The_Knight_only_ddaf0f74ff.png",
+    "https://eu-central.storage.cloudconvert.com/tasks/c4f4ae37-c6b6-4115-8d85-a9f915c752c7/DBD_Killer_The_Knight_only_ddaf0f74ff.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=cloudconvert-production%2F20260423%2Ffra%2Fs3%2Faws4_request&X-Amz-Date=20260423T211902Z&X-Amz-Expires=86400&X-Amz-Signature=b0cbf825882fc1bc7039347c83bcc66523726f46a449c5e7b1d9ec93f4702b4a&X-Amz-SignedHeaders=host&response-content-disposition=inline%3B%20filename%3D%22DBD_Killer_The_Knight_only_ddaf0f74ff.png%22&response-content-type=image%2Fpng&x-id=GetObject.png",
 };
 
 export const MAP_PHOTOS: Record<string, string> = {
