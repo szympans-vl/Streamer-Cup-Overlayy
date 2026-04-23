@@ -22,7 +22,7 @@ export const KILLER_PHOTOS: Record<string, string> = {
   ghoul:
     "https://deadbydaylight.com/static/9df1bc372b5ac7892b0b61d114720944/09b1d/DBD_GELATO_WEBPAGE_Character_Page_KILLER_CHARACTER_ONLY_425ce91cd7.png",
   houndmaster:
-    "https://deadbydaylight.com/static/e4616484af0706362e35f613c864973d/504aa/DBD_GELATO_WEBPAGE_Character_Page_KILLER_ONLY_9b9cd1c91f.png",
+    "https://tiermaker.com/images/media/hero_images/2024/15904809/the-houndmaster-dbd-addons-15904809/159048091732234613.png",
   doctor:
     "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQTaWt98vcGN7ganb02Uf_P8-eKC2Z57doMQ&s.png",
   hilli:
@@ -35,8 +35,7 @@ export const KILLER_PHOTOS: Record<string, string> = {
     "https://deadbydaylight.com/static/2c332894590eb9a0dbf89e3c2c6d8400/1dc7c/DBD_Killer_Plague_only_418a9c3f53.png",
   clown:
     "https://deadbydaylight.com/static/b6629de77d94f595b115f99f031a421e/cf044/DBD_Killer_Clown_only_266fa0018c.png",
-  knight:
-    "https://static.wikia.nocookie.net/villains/images/e/ea/TheKnightDbD.webp/revision/latest?cb=20221102032850.png",
+  knight: "https://www.bogleech.com/dbd/knight-eredinsend.png",
 };
 
 export const MAP_PHOTOS: Record<string, string> = {
