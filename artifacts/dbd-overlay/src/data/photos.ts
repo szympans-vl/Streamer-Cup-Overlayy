@@ -22,7 +22,7 @@ export const KILLER_PHOTOS: Record<string, string> = {
   ghoul:
     "https://deadbydaylight.com/static/9df1bc372b5ac7892b0b61d114720944/09b1d/DBD_GELATO_WEBPAGE_Character_Page_KILLER_CHARACTER_ONLY_425ce91cd7.png",
   houndmaster:
-    "https://static.wikia.nocookie.net/villains/images/e/e4/Houndmaster.png/revision/latest?cb=20250827184426.png",
+    "https://deadbydaylight.com/static/e4616484af0706362e35f613c864973d/504aa/DBD_GELATO_WEBPAGE_Character_Page_KILLER_ONLY_9b9cd1c91f.png",
   doctor:
     "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQTaWt98vcGN7ganb02Uf_P8-eKC2Z57doMQ&s.png",
   hilli:
@@ -36,7 +36,7 @@ export const KILLER_PHOTOS: Record<string, string> = {
   clown:
     "https://deadbydaylight.com/static/b6629de77d94f595b115f99f031a421e/cf044/DBD_Killer_Clown_only_266fa0018c.png",
   knight:
-    "https://deadbydaylight.wiki.gg/images/K30_TheKnight_Portrait.png?b89c9d.png",
+    "https://deadbydaylight.com/static/31c5ecfd7979d01016dafb3031176deb/cac3b/DBD_Killer_The_Knight_only_ddaf0f74ff.png",
 };
 
 export const MAP_PHOTOS: Record<string, string> = {
