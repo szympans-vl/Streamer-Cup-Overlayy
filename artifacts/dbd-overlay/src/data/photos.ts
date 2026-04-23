@@ -15,11 +15,14 @@
 export const KILLER_PHOTOS: Record<string, string> = {
   huntress:
     "https://deadbydaylight.com/static/f00176036126f7f53d2944c863882ab9/77cd1/DBD_Killer_Huntress_only_7510a188be.png",
-  blight: "",
-  oni: "",
-  pig: "",
-  ghoul: "",
-  houndmaster: "",
+  blight:
+    "https://deadbydaylight.com/static/9ac591966078a53d892bdd96ddc61e80/72971/DBD_Killer_Blight_only_2aee8a6af9.png",
+  oni: "https://deadbydaylight.com/static/eb970e766a7c9afbf0de6446f192a9d5/b851a/DBD_Killer_Oni_only_0229974851.png",
+  pig: "https://deadbydaylight.com/static/5368608f638bb795cebec319c929e767/58194/DBD_Killer_Pig_Amanda_only_5e01155e0f.png",
+  ghoul:
+    "https://deadbydaylight.com/static/9df1bc372b5ac7892b0b61d114720944/09b1d/DBD_GELATO_WEBPAGE_Character_Page_KILLER_CHARACTER_ONLY_425ce91cd7.png",
+  houndmaster:
+    "https://static.wikia.nocookie.net/deadbydaylight_gamepedia_en/images/a/ac/Store_Houndmaster.png/revision/latest/scale-to-width-down/340?cb=20241129044712.png",
   doctor: "",
   hilli: "",
   deathslinger: "",
