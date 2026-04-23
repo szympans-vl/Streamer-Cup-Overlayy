@@ -22,8 +22,8 @@ export const KILLER_PHOTOS: Record<string, string> = {
   ghoul:
     "https://deadbydaylight.com/static/9df1bc372b5ac7892b0b61d114720944/09b1d/DBD_GELATO_WEBPAGE_Character_Page_KILLER_CHARACTER_ONLY_425ce91cd7.png",
   houndmaster:
-    "https://static.wikia.nocookie.net/deadbydaylight_gamepedia_en/images/a/ac/Store_Houndmaster.png/revision/latest/scale-to-width-down/340?cb=20241129044712.png",
-  doctor: "",
+    "https://static.wikia.nocookie.net/villains/images/e/e4/Houndmaster.png/revision/latest?cb=20250827184426.png",
+  doctor: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQTaWt98vcGN7ganb02Uf_P8-eKC2Z57doMQ&s",
   hilli: "",
   deathslinger: "",
   nemesis: "",
