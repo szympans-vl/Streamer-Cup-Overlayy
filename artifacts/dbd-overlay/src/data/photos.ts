@@ -41,18 +41,32 @@ export const KILLER_PHOTOS: Record<string, string> = {
 export const MAP_PHOTOS: Record<string, string> = {
   "macmillan-estate-coal-tower-i":
     "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJ0gEQQMwcYa35EfU2Lnp64bz_qBpwKZgISQ&s.png",
-  "autohaven-wreckers-wrecker-s-yard": "",
-  "grave-of-glenvale-dead-dawg-saloon": "",
-  "macmillan-estate-coal-tower-ii": "",
-  "autohaven-wreckers-wretched-shop": "",
-  "crotus-prenn-asylum-father-campbell-s-chapel": "",
-  "backwater-swamp-grim-pantry": "",
-  "macmillan-estate-suffocation-pit-i": "",
-  "autohaven-wreckers-azarov-s-resting-place": "",
-  "autohaven-wreckers-blood-lodge": "",
-  "ormond-ormond-lake-mine": "",
-  "hawkins-national-laboratory-the-underground-complex": "",
-  "silent-hill-midwich-elementary-school": "",
-  "autohaven-wreckers-gas-heaven": "",
-  "macmillan-estate-ironworks-of-misery-i": "",
+  "autohaven-wreckers-wrecker-s-yard":
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpt8MWGOIZGN839I_oP3TejxyXI3Isd5XIrw&s.png",
+  "grave-of-glenvale-dead-dawg-saloon":
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzTEbTcDW5998o2RmuvuScab2P4tVvuwhaTA&s.png",
+  "macmillan-estate-coal-tower-ii":
+    "https://i.ytimg.com/vi/MrA6czwzc2s/maxresdefault.jpg",
+  "autohaven-wreckers-wretched-shop":
+    "https://static0.dualshockersimages.com/wordpress/wp-content/uploads/2023/02/wretched-shop-dead-by-daylight.jpg?q=50&fit=crop&w=825&dpr=1.5.png",
+  "crotus-prenn-asylum-father-campbell-s-chapel":
+    "https://static0.thegamerimages.com/wordpress/wp-content/uploads/2021/09/Father-Campbells-Chapel.jpg?q=50&fit=crop&w=825&dpr=1.5.png",
+  "backwater-swamp-grim-pantry":
+    "https://preview.redd.it/i-hope-bhvr-has-a-swamp-rework-planned-for-the-anniversary-v0-motmjmt5cnye1.jpeg?auto=webp&s=7f811a41a6426a7c713ff96f5a5d4ae2fe6ac0c2.png",
+  "macmillan-estate-suffocation-pit-i":
+    "https://cdnb.artstation.com/p/assets/images/images/041/854/537/large/julien-morin-mine-08.jpg?1632884976",
+  "autohaven-wreckers-azarov-s-resting-place":
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTH8KRXpg_VJaUx8uskN98VDq0yEBCdGGIv4g&s.png",
+  "autohaven-wreckers-blood-lodge":
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXKCfywvFWrcI98zJ0LwBToMCQykAmI_4_7Q&s.png",
+  "ormond-ormond-lake-mine":
+    "https://deadbydaylight.com/static/b5b9d4952fd271ee7af3696b8e247e39/691d2/01_DBD_EVENT_Gelato_Winter_Web_Screenshots_Map_Beauty_Shot_No_Winter_Event_1_7_PP_V03_a30efa42df.png",
+  "hawkins-national-laboratory-the-underground-complex":
+    "https://d1lss44hh2trtw.cloudfront.net/assets/article/2021/08/16/underground-complex-1_feature.jpg",
+  "silent-hill-midwich-elementary-school":
+    "https://deadbydaylight.com/static/0faba5402373ff0d80b5a624b58749e2/4b0d6/silenthill_realm_midwichelementaryschool_map1_d9fccff58d.jpg",
+  "autohaven-wreckers-gas-heaven":
+    "https://static0.dualshockersimages.com/wordpress/wp-content/uploads/2023/02/gas-heaven-dead-by-daylight.jpg?q=50&fit=crop&w=825&dpr=1.5.png",
+  "macmillan-estate-ironworks-of-misery-i":
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_qzvl-R0gjSGqS2Xvrs7a82sJ-0D3APm-lQ&s.png",
 };
