@@ -24,7 +24,7 @@ export const KILLER_PHOTOS: Record<string, string> = {
   houndmaster:
     "https://tiermaker.com/images/media/hero_images/2024/15904809/the-houndmaster-dbd-addons-15904809/159048091732234613.png",
   doctor:
-    "https://deadbydaylight.com/static/5a1d801090435633f93d3449ac0a6471/9dc0a/DBD_Killer_Doctor_only_dbafb9a311.png",
+    "https://r.res.easebar.com/pic/20230321/3540258f-1f9c-4c46-8623-4c99aa5687b2.png",
   hilli:
     "https://deadbydaylight.com/static/b2296c4b7485cabc0b79cc205fc14b13/83e3b/DBD_Killer_Hillbilly_only_e3d5fe3977.png",
   deathslinger:
