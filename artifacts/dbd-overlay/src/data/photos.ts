@@ -52,7 +52,7 @@ export const MAP_PHOTOS: Record<string, string> = {
   "crotus-prenn-asylum-father-campbell-s-chapel":
     "https://static0.thegamerimages.com/wordpress/wp-content/uploads/2021/09/Father-Campbells-Chapel.jpg?q=50&fit=crop&w=825&dpr=1.5.png",
   "backwater-swamp-grim-pantry":
-    "https://preview.redd.it/i-hope-bhvr-has-a-swamp-rework-planned-for-the-anniversary-v0-motmjmt5cnye1.jpeg?auto=webp&s=7f811a41a6426a7c713ff96f5a5d4ae2fe6ac0c2.png",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4wvcEfeGjrCiKSM_em9GUGAB0DN2mla4T2g&s.png",
   "macmillan-estate-suffocation-pit-i":
     "https://cdnb.artstation.com/p/assets/images/images/041/854/537/large/julien-morin-mine-08.jpg?1632884976",
   "autohaven-wreckers-azarov-s-resting-place":
